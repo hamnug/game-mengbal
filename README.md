@@ -2,6 +2,8 @@
 
 Sepak bola jalanan 3D arcade di browser. Semua model, tekstur, dan suara dibuat lewat kode (tanpa aset pihak ketiga, kecuali font berlisensi OFL dari Fontsource).
 
+Main online: https://hamnug.github.io/game-mengbal/
+
 ## Menjalankan
 
     npm install
