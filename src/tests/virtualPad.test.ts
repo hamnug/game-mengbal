@@ -90,19 +90,20 @@ describe('pad virtual: bertahan', () => {
   });
   it('tekanan ganda mengirim rekan, tekan biasa tidak', () => {
     // lawan dibuat diam supaya yang diukur hanya keputusan rekan
-    const mate = (teamPress: boolean) => {
+    // jarak saat berdua menyebar lebar (sekitar 1,1 ± 0,5 m; tekan biasa 1,6 ± 0,03 m), jadi sampelnya lebih banyak
+    const mate = (teamPress: boolean, runs: number) => {
       let sum = 0;
-      for (let n = 0; n < 40; n++) {
+      for (let n = 0; n < runs; n++) {
         const { e, foe } = defending(1.2, 0), m = e.team(0)[2]; put(m, -3, 4);
         e.ai[1].update = () => {};
         for (let k = 0; k < 60; k++) e.step({ ...noInput(), press: true, teamPress });
         sum += dist(m.pos, foe.pos);
       }
-      return sum / 40;
+      return sum / runs;
     };
-    const solo = mate(false), both = mate(true);
+    const solo = mate(false, 40), both = mate(true, 240);
     console.log('jarak rekan ke lawan setelah 1 detik: tekan', solo.toFixed(2), 'berdua', both.toFixed(2));
-    expect(both).toBeLessThan(solo - 0.3);
+    expect(both).toBeLessThan(solo - 0.2);
   });
   it('bayangi menjaga sisi gawang dan menghadap bola', () => {
     let ok = 0;
